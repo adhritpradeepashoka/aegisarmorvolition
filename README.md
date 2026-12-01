@@ -176,6 +176,4 @@ Aegis Armor is still a work in progress. Some parts are more developed than othe
 
 I've tried to document what I've designed, what I've actually tested, and what still needs work. I'd rather be clear about those limitations than make the project sound more complete than it is.
 
-## Commit history
 
-On 1 Dec 2026 I rewrote old commit messages using AI-written captions. The file changes in those commits are the same.
