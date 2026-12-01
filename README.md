@@ -97,7 +97,7 @@ It has not been compiled or tested on the final controller. The planned XIAO ESP
 
 I also put together a browser-based simulator so reviewers can explore the elbow mechanism without needing the physical assembly.
 
-The simulator was written with AI assistance. I used it because I didn't have the expertise to implement the simulation entirely myself, and I wanted to give reviewers a way to interact with the design.
+The simulator was written with by an AI ( Claude ). I used it because I didn't have the expertise to implement the simulation entirely myself, and I wanted to give reviewers a way to interact with the design.
 
 It is a work in progress. The physics, motor behaviour and other parameters are estimates, not experimentally validated results. The simulator should not be treated as proof that the physical device will behave exactly the same way.
 
