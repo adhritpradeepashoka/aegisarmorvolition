@@ -2,9 +2,36 @@
 
 Hack Club **Fallen** submission by Adhrit Pradeep (Hack Club: adhrit2012).
 
+## What is Aegis Armor?
+
+Aegis Armor is my attempt at building a wearable EMG-controlled arm exoskeleton, inspired by the Black Carapace from Warhammer 40K.
+
+The project has two main parts:
+
+- **Black Carapace:** A tight, full-sleeved shirt with conductive steel-thread electrodes that pick up muscle activity. The signals are read using Upside Down Labs Muscle BioAmp Candy boards.
+- **Aegis:** A servo-powered elbow exoskeleton designed to respond to those muscle signals. It uses a DS51150 high-torque servo, with a chest support to help hold the mechanism in position.
+
+I've been interested in brain-computer and body-computer interfaces for quite a while. I've also wanted to build my own interpretation of the Black Carapace for a long time, but kept putting it off. Fallen finally gave me the push to start working on it.
+
+This is still a design-stage project. I haven't built the full system yet, but I've been working on the CAD, electronics, wiring, firmware and simulation to get the design ready.
+
+## Current status
+
+The project is currently at the design stage. The small SG90 desk demonstration is a test of the printed elbow mechanism, not a working version of the full exoskeleton.
+
+Some components and materials are already available to me, while the rest are listed in the BOM for when I can source them.
+
+The firmware is also still a draft. It was originally written for a generic board using an INA219 sensor and has not yet been ported to the planned XIAO ESP32-S3 and INA260 setup.
+
 ## Bill of materials
 
-Full file: [`bom.csv`](bom.csv). Prices are shown in US dollars and in Indian rupees (INR), as listed on 16 Nov 2026; the dollar figures are converted at about 95 INR per USD (only a few were read from the live product page, so re-check before buying - note to review); "est." means an estimate, not looked up. Notes and old sources are in [`docs/bom-notes.md`](docs/bom-notes.md).
+The full parts list is available in [`bom.csv`](bom.csv).
+
+I've included prices in both USD and INR, using an approximate conversion rate of ₹95 per dollar. Prices were checked on 16 November 2026, but they can change, and some listings may no longer be in stock. I've marked estimated prices where I couldn't find a reliable listing.
+
+I've tried to keep the costs down by looking for reasonably priced parts available in India. The sourcing process has been a little difficult, particularly for the higher-torque servos, where cheaper options are often out of stock.
+
+The notes and older sources are in [`docs/bom-notes.md`](docs/bom-notes.md).
 
 <!-- BOM:START -->
 | Item | Qty | USD each | INR each | Store | Status | Link |
@@ -42,70 +69,107 @@ Full file: [`bom.csv`](bom.csv). Prices are shown in US dollars and in Indian ru
 | **TOTAL (all rows)** | | **230.02** | **21,848.89** | | of which est. 4; all prices in USD at about 95 INR per USD | |
 <!-- BOM:END -->
 
-> **Note:** `test-files/` contains the older v12 set, retained for CircuitBench testing. The current part models and their exports are in `cad/`.
+## Design and development
 
-A wearable system for the right arm: an **EMG sleeve** ("Black Carapace": steel-thread electrodes on a tight full-sleeved shirt, read by Upside Down Labs Muscle BioAmp Candy boards) driving a **servo elbow exoskeleton** ("Aegis": DS51150 servo at the elbow, optional wrist joint, chest support). Related to the Volition / NPG Lite project.
+### The mechanical design
 
-> **Status: design stage. Nothing is built, bought or tested yet; the BOM is the shopping list for when parts are funded. The firmware in `firmware/` was written for an earlier generic board with an INA219 sensor and has not been ported to the planned XIAO ESP32-S3 and INA260.**
+The exoskeleton is intended for the right arm. The main actuator is a DS51150 servo at the elbow. I've also explored an optional wrist joint, although I've left it out of the current design because it adds weight without offering much benefit for this version.
 
-I've been passionate about brain-computer and body-computer interfaces for a long time, and I'm a (secretive) fan of Warhammer 40k, especially its tech. The Black Carapace, the interface space marines use to control their power armor, is the thing I've most wanted to build my own version of. It's a project I kept putting off, and Fallen gave me the push to start. This is my version: a tight full-sleeved shirt with steel-thread electrodes that reads my muscle signals (Black Carapace), driving a servo elbow exoskeleton for my right arm (Aegis).
+The arm is held in place using Velcro straps rather than rigid cuffs. A chest support connects the arm mechanism to a chest plate.
 
-## What it is and how to use it
+The CAD files are in `cad/`. I've included the editable FreeCAD source, STL exports and older STEP files. There are also assembly previews and body models to make it easier to understand how the parts fit together.
 
-- **Black Carapace** is a tight full-sleeved shirt with steel-thread electrodes. Muscle BioAmp Candy boards turn the muscle signal into a voltage the controller can read.
-- **Aegis** is a one-arm servo exoskeleton: a DSSERVO DS51150 at the elbow (no wrist servo: it adds weight for little benefit), Velcro straps instead of rigid cuffs, mechanical end stops, and a chest support that links the arm to a chest plate.
-- **To look at it:** open the interactive simulator (enable GitHub Pages, then visit `/sim/`). Drag the target angle, load the arm, change the supply voltage and torque limit, show or hide the wrist and the chest support, and press *Kill (e-stop)*.
-- **Garment status:** the garment is not built yet. The plan (4 Candy boards on the chest plate, steel-thread electrode traces running through a tight shirt to the chest, tested on both a sleeve and a full shirt, with the noise to be characterised on the bench) is in `docs/garment.md`.
-- **To read the parts:** `cad/` holds the 3D files (`cad/freecad/` editable source, `cad/stl/` STL files, `cad/old_steps/` older STEP files), `docs/wiring.md` the wiring.
+### Electronics and wiring
 
-## Screenshots
+The planned controller is a Seeed XIAO ESP32-S3. The system uses four Muscle BioAmp Candy boards to pick up EMG signals, with an INA260 to monitor current and voltage.
+
+The wiring diagram was made in CircuitBench. Some of the components in the diagram are generic stand-ins because the exact hardware wasn't available in its component library. I've explained those substitutions and their limitations in [`docs/wiring.md`](docs/wiring.md).
+
+There is no custom PCB in this version. I'm using the Upside Down Labs boards and the XIAO controller.
+
+### Firmware
+
+The firmware in `firmware/` is an early draft of the servo controller. It includes a current limit and a kill-switch input, but it still needs to be adapted to the planned hardware.
+
+It has not been compiled or tested on the final controller. The planned XIAO ESP32-S3 and INA260 setup will need a proper firmware port.
+
+### Simulator
+
+I also put together a browser-based simulator so reviewers can explore the elbow mechanism without needing the physical assembly.
+
+The simulator was written with AI assistance. I used it because I didn't have the expertise to implement the simulation entirely myself, and I wanted to give reviewers a way to interact with the design.
+
+It is a work in progress. The physics, motor behaviour and other parameters are estimates, not experimentally validated results. The simulator should not be treated as proof that the physical device will behave exactly the same way.
+
+You can open it by enabling GitHub Pages and visiting `/sim/`.
+
+You can change the target angle, apply a load, adjust the supply voltage and torque limit, and show or hide the optional wrist and chest support. The *Kill (e-stop)* control disables the simulated motor; it is not a demonstration of a tested physical emergency-stop circuit.
+
+## Screenshots and models
 
 ### Full 3D assembly
-Arm, chest support, an older wrist module (not part of the current build), and a simplified torso model.
 
-The torso is included to provide visual context for the exoskeleton's position relative to the wearer's upper body. It helps illustrate the placement of the chest plate and support structure. It is a visual model, not a printable component or structural part of the exoskeleton.
+The full assembly shows the arm, chest support, an older wrist module and a simplified torso model.
+
+The torso is there to help show where the chest plate and support structure would sit relative to the upper body. It is only a visual reference for positioning, not a printable or structural part of the exoskeleton.
 
 ![Full 3D assembly in the simulator](docs/images/sim-full-assembly.png)
 
 ### PCB
-No custom PCB in this build: the electronics are Upside Down Labs boards (Muscle BioAmp Candy x4) and a Seeed XIAO ESP32-S3 controller.
+
+There is no custom PCB in this build. The electronics are based on four Upside Down Labs Muscle BioAmp Candy boards and a Seeed XIAO ESP32-S3.
 
 ### Schematic / wiring diagram
-Created in CircuitBench as a conceptual wiring diagram. Where the exact hardware is unavailable in the component library, generic components are used to represent the corresponding electrical functions. The substitutions and their limitations are explained in `docs/wiring.md`.
+
+This is a conceptual wiring diagram made in CircuitBench. Some components are represented by generic stand-ins where the exact hardware wasn't available in the library. The differences are explained in [`docs/wiring.md`](docs/wiring.md).
 
 ![Wiring diagram](docs/images/wiring-circuitbench.png)
 
-### 3D render (optional)
-Parts only, then the elbow at 90 degrees (AI MADE FOR REVIEWER'S PLEASURE :) ):
+### 3D renders
+
+A view of the individual parts, followed by the elbow assembly at 90 degrees.
 
 ![Parts only](docs/images/sim-parts-only.png)
+
 ![Elbow at 90 degrees](docs/images/sim-elbow-90deg.png)
 
-### Anything else
-- Live simulator: `/sim/` (GitHub Pages)
-- Wiring project file for CircuitBench: `docs/circuitbench/aegis-wiring.circuitbench.json`
+## Build demonstration
 
-## For the build submission
+I made a small desk demonstration using an SG90 servo and a scaled-down printed elbow mechanism.
 
-- Hardware demo (SG90 desk version of the elbow, 5 s): [`docs/media/sg90-desk-demo.mp4`](docs/media/sg90-desk-demo.mp4)
+The printed parts are approximately 0.4x the size of the full design. The servo swings the elbow mechanism using a small servo tester.
 
-  [![SG90 desk demo (animated, click for the full video)](docs/media/sg90-desk-demo.gif)](docs/media/sg90-desk-demo.mp4)
+This is only a demonstration of the small mechanical assembly. It is not the full-size DS51150 arm, and nothing is worn or powered on a person. The EMG garment is not included in this demonstration.
 
-  What it shows: the printed elbow replica (0.4x mini test parts) being swung by an SG90 servo, driven from a small servo tester. What it is not: the full-size DS51150 arm, and nothing is worn or powered on a person. The EMG garment is not in this clip.
+**Video:** [`docs/media/sg90-desk-demo.mp4`](docs/media/sg90-desk-demo.mp4)
+
+[![SG90 desk demo](docs/media/sg90-desk-demo.gif)](docs/media/sg90-desk-demo.mp4)
 
 ## Repository layout
 
-| Folder | What goes there |
+| Folder | What it contains |
 |---|---|
-| `firmware/` | Draft servo controller (current limit, kill switch). Not yet ported to the XIAO ESP32-S3 / INA260 hardware. |
-| `docs/` | Design notes, safety notes, measurements. |
-| `cad/freecad/` | **Editable FreeCAD source** (`.FCStd`) for every part, plus proper STEP exports in `cad/freecad/step/`. See `cad/freecad/README.md`. |
-| `cad/stl/` | STL files of the individual parts, plus assembly preview meshes. |
-| `cad/old_steps/` | Older STEP files converted from the STL meshes (not editable by dimension). |
-| `sim/` | Interactive physics simulation of the elbow, with torso and limb visuals providing body-position context around the mechanism. |
-| `test-files/` | Placeholder STLs used only for testing in CircuitBench. see the note above. |
-| `bom.csv` | Bill of materials (provisional, see `docs/bom-notes.md`). |
+| `firmware/` | Draft servo controller with current-limit and kill-switch logic. Not yet ported to the XIAO ESP32-S3 / INA260 hardware. |
+| `docs/` | Design notes, safety notes, wiring information and measurements. |
+| `cad/freecad/` | Editable FreeCAD source files and STEP exports. |
+| `cad/stl/` | STL files for individual parts and assembly previews. |
+| `cad/old_steps/` | Older STEP files converted from STL meshes. These aren't editable by dimension. |
+| `sim/` | Browser-based elbow simulation, including torso and limb visuals for positioning context. |
+| `test-files/` | Older v12 STL files retained for CircuitBench testing. |
+| `bom.csv` | Bill of materials and sourcing information. |
 
 ## Safety
 
-This device puts motor torque on a human arm. Required before any real use: a hardware kill switch (e-stop), physical end stops on every joint, a software torque limit and a current limit. See `docs/safety.md`.
+This design is intended to put motor torque on a human arm, so safety is something I need to take seriously before attempting a full build or wearing it.
+
+The design will need a physical emergency-stop switch, mechanical end stops on every joint, a software torque limit and a current limit. The emergency stop must be able to cut motor power independently of the software.
+
+The device has not been tested on a person and should not be worn or powered on a person in its current state.
+
+More details are in [`docs/safety.md`](docs/safety.md).
+
+## A note on the design
+
+Aegis Armor is still a work in progress. Some parts are more developed than others, and the simulator and CAD models are not substitutes for a finished, tested device.
+
+I've tried to document what I've designed, what I've actually tested, and what still needs work. I'd rather be clear about those limitations than make the project sound more complete than it is.
