@@ -79,6 +79,8 @@ The arm is held in place using Velcro straps rather than rigid cuffs. A chest su
 
 The CAD files are in `cad/`. I've included the editable FreeCAD source, STL exports and older STEP files. There are also assembly previews and body models to make it easier to understand how the parts fit together.
 
+The CAD files in `cad/` were generated with AI assistance. They are not my own CAD.
+
 ### Electronics and wiring
 
 The planned controller is a Seeed XIAO ESP32-S3. The system uses four Muscle BioAmp Candy boards to pick up EMG signals, with an INA260 to monitor current and voltage.
@@ -173,3 +175,7 @@ More details are in [`docs/safety.md`](docs/safety.md).
 Aegis Armor is still a work in progress. Some parts are more developed than others, and the simulator and CAD models are not substitutes for a finished, tested device.
 
 I've tried to document what I've designed, what I've actually tested, and what still needs work. I'd rather be clear about those limitations than make the project sound more complete than it is.
+
+## Commit history
+
+On 1 Dec 2026 I rewrote old commit messages using AI-written captions. The file changes in those commits are the same.
