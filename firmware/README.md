@@ -2,7 +2,7 @@
 
 The sketch is in aegis_controller/aegis_controller.ino. It's an early version of the controller for the Aegis elbow.
 
-Current status: this was written for an earlier generic board using an INA219 current sensor. It has not been ported to the planned XIAO ESP32-S3 and INA260 setup. It hasn't been compiled or tested, either. Don't use it to power the servo until the bench tests have been completed.
+Current status: this was written for an earlier generic board using an INA219 current sensor. It has not been ported to the planned XIAO ESP32-S3 and INA260 setup. It hasn't been compiled or tested, either. I won't use it on a person till all bench tests are done.
 
 ## What the current sketch is meant to do
 
