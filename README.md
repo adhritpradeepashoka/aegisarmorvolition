@@ -79,7 +79,7 @@ The arm is held in place using Velcro straps rather than rigid cuffs. A chest su
 
 The CAD files are in `cad/`. I've included the editable FreeCAD source, STL exports and older STEP files. There are also assembly previews and body models to make it easier to understand how the parts fit together.
 
-The CAD files in `cad/` were generated with AI assistance. They are not my own CAD.
+
 
 ### Electronics and wiring
 
