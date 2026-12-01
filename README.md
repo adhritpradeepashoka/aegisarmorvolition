@@ -21,7 +21,7 @@ The project is currently at the design stage. The small SG90 desk demonstration 
 
 Some components and materials are already available to me, while the rest are listed in the BOM for when I can source them.
 
-The firmware is also still a draft. It was originally written for a generic board using an INA219 sensor and has not yet been ported to the planned XIAO ESP32-S3 and INA260 setup.
+The firmware is also still a draft. It was originally written for a generic board using an INA219 sensor and has not yet been ported to my planned XIAO ESP32-S3 and INA260 setup.
 
 ## Bill of materials
 
