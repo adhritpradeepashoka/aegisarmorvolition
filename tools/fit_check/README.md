@@ -1,4 +1,5 @@
 # Elbow fit check
+
 This script checks the elbow mechanism against a generic skeleton model. It is an indicative fit check, not a measurement of my own arm.
 
 It loads the right humerus, ulna and radius meshes, along with the elbow joint definition, from the OpenSim Arm26 model:
