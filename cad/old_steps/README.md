@@ -1,6 +1,6 @@
 # Older STEP files
 
-This folder contains 20 STEP files converted from the STL files in ../stl/ using tools/stl_to_step.py.
+This folder contains 20 STEP files converted from the STL files in ../stl/.
 
 These files are mesh-derived. Their faces are made from triangles (with coplanar faces merged), so they have the correct solid shape and volume, but they aren't parametric models. You can't edit the original dimensions as you can in the FreeCAD source.
 
