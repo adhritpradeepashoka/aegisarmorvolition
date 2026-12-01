@@ -83,7 +83,7 @@ The CAD files are in `cad/`. I've included the editable FreeCAD source, STL expo
 
 The planned controller is a Seeed XIAO ESP32-S3. The system uses four Muscle BioAmp Candy boards to pick up EMG signals, with an INA260 to monitor current and voltage.
 
-The wiring diagram was made in CircuitBench. Some of the components in the diagram are generic stand-ins because the exact hardware wasn't available in its component library. I've explained those substitutions and their limitations in [`docs/wiring.md`](docs/wiring.md).
+The wiring diagram was made in CircuitBench, an app I made. Some of the components in the diagram are generic stand-ins because the exact hardware wasn't available in its component library. I've explained those substitutions and their limitations in [`docs/wiring.md`](docs/wiring.md).
 
 There is no custom PCB in this version. I'm using the Upside Down Labs boards and the XIAO controller.
 
