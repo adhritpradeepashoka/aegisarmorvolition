@@ -1,7 +1,8 @@
-# Older STEP versions of the parts
+# Older STEP files
+This folder contains 20 STEP files converted from the STL files in ../stl/ using tools/stl_to_step.py.
 
-These 20 STEP files were converted from the STL files in `../stl/` by `tools/stl_to_step.py`.
+These files are mesh-derived. Their faces are made from triangles (with coplanar faces merged), so they have the correct solid shape and volume, but they aren't parametric models. You can't edit the original dimensions as you can in the FreeCAD source.
 
-- The STEP files are mesh-derived: faces are triangles (coplanar ones merged), so they are solid and have correct volume, but they are not parametric and cannot be edited by dimension.
-- The large assembly previews (00, 00B, 13, 13B, 19) are left out. Their parts are here one by one.
-- The newer, editable FreeCAD source is in `../freecad/`.
+The large assembly previews (00, 00B, 13, 13B and 19) aren't included here. Their individual parts are included instead.
+
+For the newer editable models, use ../freecad/.

@@ -1,5 +1,4 @@
-# Files for test
+# Older test files
+These STL files were made for testing the design in CircuitBench. They use estimated servo dimensions and are from an earlier version, not the current submitted design.
 
-These STLs were made for testing in CircuitBench. They are placeholder geometry with guessed servo dimensions and are **not** yet the submitted design.
-
-Servo ear/horn hole spacing is unconfirmed. Do not print for use on a person without checking every dimension.
+The DS51150 ear and horn hole spacing has not been confirmed. Don't print these parts for use on a person without checking the dimensions against the actual servo.

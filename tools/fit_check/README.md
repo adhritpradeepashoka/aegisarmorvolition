@@ -1,9 +1,16 @@
-# Elbow fit check against a skeleton model (indicative only)
+# Elbow fit check
+This script checks the elbow mechanism against a generic skeleton model. It is an indicative fit check, not a measurement of my own arm.
 
-Loads the right humerus/ulna/radius meshes and elbow joint definition from the OpenSim `Arm26` model
-(https://github.com/opensim-org/opensim-models, `Geometry/arm_r_*.vtp` and `Models/Arm26/arm26.osim`; clone it to `/tmp/osm`),
-puts the elbow centre on the exo's elbow axis, and sweeps a soft-tissue envelope through the exo STLs.
+It loads the right humerus, ulna and radius meshes, along with the elbow joint definition, from the OpenSim Arm26 model:
 
-- This is a generic adult skeleton, NOT Adhrit's arm. Replace the numbers with measured ones before trusting any result.
-- Soft tissue is a rough envelope (tubes from the arm circumferences, plus 8 mm over the distal humerus).
-- Result so far: the straight forearm cuffs assume the forearm lies along the upper-arm axis, but the model's forearm sits about 12 deg lateral (carrying angle).
+https://github.com/opensim-org/opensim-models
+
+The files used are Geometry/arm_r_*.vtp and Models/Arm26/arm26.osim. Clone the model into /tmp/osm before running the check.
+
+The script places the model's elbow centre on the exoskeleton's elbow axis, then sweeps a rough soft-tissue envelope through the STL parts.
+
+A few limitations:
+- The skeleton is a generic adult model, not a scan or measurement of my arm.
+- The soft-tissue envelope is approximate. It uses tubes based on arm circumferences, with an extra 8 mm over the distal humerus.
+- The current result suggests that the straight forearm cuffs assume the forearm is aligned with the upper arm. In the OpenSim model, the forearm sits about 12° laterally because of the carrying angle.
+The measurements need to be replaced with actual fit measurements before relying on this result.

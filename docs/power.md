@@ -1,49 +1,88 @@
-# Power (PROPOSED, not built, not tested)
+# Power system: proposed design
+This setup has not been built or tested yet. These are the parts and connections I'm currently planning to use. The values below come from datasheets and supplier research done around 14–16 November 2026. I'll need to check them against the actual components before wiring the system.
+## The DS51150 servo
+These are the specifications I've been using for the elbow servo, based on the ANNIMOS/DSServo listing:
+- Operating voltage: 9–12.6 V. An earlier note incorrectly used 7.4 V as the lower voltage; that figure was mixed up with the stall-current data.
+- Stall current: 7.4 A at 10 V, 8.0 A at 12 V and 8.3 A at 12.6 V.
+- Datasheet stall torque: 150, 165 and 173 kg·cm at those voltages. Other listings give lower figures of 125, 142 and 150 kg·cm, so I'm using the lower figures when planning the mechanism.
+- Control: three-wire PWM, 500–2500 µs pulses, 1500 µs neutral, 50–330 Hz.
+- The servo does not provide position feedback.
+Some important mechanical details aren't published clearly: the mounting-ear hole pattern, horn pattern, lead exit side and duty-cycle rating. I also haven't confirmed whether its signal input will work reliably with 3.3 V logic. I'll need to measure the actual servo before finalising the CAD.
+## The battery and power layout
+I'm planning to use a 3S 11.1 V, 2200 mAh, 35C LiPo pack with an XT60 connector and JST-XH balance lead.
 
-This page was updated after research on 14 Nov 2026. Nothing here has been built or measured. Check every value against the real parts before wiring anything.
+I chose this over a 3S 18650 pack because I don't need to build a cell holder or arrange spot welding. The pack stores roughly 24 Wh, and the 35C rating is well above the servo's stated stall current. I still need to weigh the actual battery; the estimate is around 140–190 g.
 
-## DS51150 facts used (datasheet from the ANNIMOS/DSServo listing, as found in the 14 Nov 2026 research)
-- Operating range **9 to 12.6 V** (an earlier version of these notes said 7.4 to 12.6 V, which mixed up the stall current with the voltage).
-- Stall current 7.4 / 8.0 / 8.3 A at 10 / 12 / 12.6 V. Stall torque is 150 / 165 / 173 kg.cm in the datasheet, but other listings give 125 / 142 / 150 kg.cm. Plan around the lower figures.
-- Control: 3-wire PWM, 500 to 2500 us pulses, 1500 us neutral, 50 to 330 Hz. **No position feedback.**
-- Not published: duty-cycle rating, mounting-ear hole pattern, horn pattern, lead exit side, whether a 3.3 V signal is reliable. Measure the real servo.
-- Several Indian listings give wrong specs. Do not size anything from listing text.
+A 3S LiPo has no built-in protection board like a protected battery pack might. The proposed protection is:
+- A 10 A fuse in the battery positive line.
+- A balance charger for charging the pack.
+- A firmware low-voltage cutoff using the INA260's bus-voltage reading. The initial target is around 3.3 V per cell, or roughly 10 V total, with filtering so a brief servo voltage sag doesn't trigger it.
+- A rigid enclosure for the battery on the chest plate.
+I won't charge the pack while wearing the device or leave it charging unattended. A swollen or damaged pack should not be used.
+## One issue with the voltage
+A fully charged 3S LiPo reaches 12.6 V, which is also the DS51150's stated maximum voltage. The elbow being pushed backwards could also send voltage back onto the servo supply rail.
 
-## Proposed architecture
-- **Pack:** 3S LiPo drone pack, 11.1 V 2200 mAh 35C (about 24 Wh), with an XT60 plug and a JST-XH balance lead. Chosen on 16 Nov 2026 over a 3S 18650 pack to avoid cell holders and spot welding. 35C is far above the servo's stall current. Weight is probably about 140 to 190 g; weigh the real pack.
-- **Protection (no BMS, drone LiPos have none):** charge only with a balance charger; 10 A fuse in the pack + line; a firmware low-voltage cutoff using the INA260 bus voltage (plan: about 3.3 V per cell, i.e. about 10 V, filtered so servo sag does not trip it; tune on the bench). Keep the pack in a rigid case on the chest plate, away from the arm joint; never charge it unattended; stop using it if it puffs or is dented. If you ever switch back to cylindrical cells, add a 3S BMS then.
-- **Fuse:** 10 A blade fuse in the pack + line.
-- **Voltage headroom problem:** a full 3S pack is 12.6 V, which is the servo's maximum, and back-driving the elbow can push the bus higher. Options: a TVS diode (about 15 V, check its clamp voltage) and a 470 uF+ low-ESR capacitor at the servo, or charge only to about 12.3 V with an adjustable charger. A 3S LiFePO4 pack would give headroom (about 10.8 V full, standard chemistry figures, not checked) at the cost of torque.
-- **Servo power path:** pack + -> fuse -> relay contacts -> INA260 (its built-in 2 mOhm shunt, in series) -> DS51150 V+. The XIAO and the Candy boards are not powered from this path.
-- **Logic power:** 12 V to 5 V buck -> Schottky diode -> XIAO 5V pin (the 5V pin accepts external power only through a diode). Candy boards and the INA260 run from the XIAO 3V3 pin, which can supply about 700 mA.
-- **Common ground** between the battery, servo, buck converter and XIAO.
+I'm considering two ways to deal with this:
+- A TVS diode, with a suitable clamp voltage, and a 470 µF or larger low-ESR capacitor near the servo.
+- Charging the battery to around 12.3 V using an adjustable charger.
+The TVS choice needs more checking. The P6KE15A has very little margin between its standoff voltage and a fully charged pack. A P6KE18A gives more headroom, but its clamp behaviour still needs to be checked against the servo's voltage limit.
 
-## E-stop
-- Typical 22 mm e-stop contacts are rated only about 1.5 to 4 A at 24 V DC on inductive loads. A stalled DS51150 draws up to 8.3 A, so **do not break servo current through the e-stop.**
-- Use a 12 V 30 A relay as the servo contactor, with the e-stop's NC contacts in series with the relay coil, a flyback diode across the coil, and the second NC block to a XIAO input so the firmware sees the state. The coil draws about 140 mA.
-- An automotive relay is not a safety-rated contactor: its contacts can weld and it has no contact-state feedback. Keep the firmware PWM-off path and timeout as an independent second layer, and check the contacts after stall breaks.
-- Add hard mechanical stops inside the elbow's range. At this torque a software angle limit is not enough.
+A 3S LiFePO4 pack is another possibility. Its full voltage is lower, which gives more headroom, but it would also reduce the available servo torque. I haven't chosen that option.
+## How the power will be connected
+The proposed servo supply path is:
 
-## Current sensing
-- The stock INA219 module (0.1 ohm shunt) saturates near 3.2 A and would dissipate about 6.4 W at 8 A. Any limit set above about 3.2 A does not work with it.
-- Use an INA260 (Robocraze, 7Semi breakout): 36 V bus, 15 A continuous, built-in 2 mOhm shunt, so no external shunt is needed. At 8.3 A stall it reads about 8.3 A and dissipates about 0.14 W. Current resolution is about 1.25 mA.
-- Firmware port needed (library: Adafruit INA260). Put the sensor in the + line: pack side to IN+, servo side to IN-, and tie VBUS to the servo side to read the bus voltage.
+Battery + → fuse → relay contacts → INA260 → servo V+
 
-## XIAO ESP32-S3 pin plan (from the 14 Nov 2026 research; verify against the Seeed pinout before wiring)
-- EMG inputs on A0, A1, A3, A8 (ADC1, so Wi-Fi/BLE do not conflict). INA260 on D4 (SDA) and D5 (SCL). Servo PWM on D9. E-stop input on D10.
-- Avoid D2 (strapping pin) and D6/D7 (UART0) for the servo or e-stop. The current sketch uses Arduino-style pin numbers (servo 9, e-stop 2) that need remapping in the port.
-- ESP32Servo: `setPeriodHertz(50)` and `attach(pin, 500, 2500)`.
-- If the servo is unreliable at a 3.3 V signal, buffer the signal to 5 V (single MOSFET stage or a 74AHCT-type buffer on the 5 V rail).
+The INA260 goes in series with the servo's positive supply. It has a built-in 2 mΩ shunt, so I don't need a separate current-sense resistor.
 
-## Things to measure before wearing it
+The XIAO and the Candy boards will use a separate logic supply:
+
+Battery → 12 V to 5 V buck converter → Schottky diode → XIAO 5V pin
+
+The Candy boards and INA260 will use the XIAO's 3.3 V rail. The battery, servo, buck converter and XIAO will share a common ground.
+
+The buck converter output must be adjusted to 5.0 V and checked with a multimeter before connecting it to the XIAO. I'll also keep it away from the EMG thread runs because switching noise could affect the readings.
+## Emergency stop
+The DS51150 can draw up to 8.3 A at stall. Typical 22 mm emergency-stop contacts are often rated for much less than that on DC inductive loads, so the button itself should not switch the servo current.
+
+Instead, the plan is to use a 12 V, 30 A relay as the servo power contactor. The normally closed contacts on the emergency-stop button will be in series with the relay coil. Pressing the button should de-energise the relay and disconnect the servo supply.
+
+The relay coil will have a flyback diode. A second normally closed contact will go to a XIAO input so the firmware can also detect when the button has been pressed.
+
+This is not a safety-rated contactor. Its contacts could weld shut, and it doesn't report whether they have actually opened. The firmware's PWM-off path is a second layer, not a replacement for the physical power cut. I'll need to inspect the contacts after testing.
+
+The elbow also needs physical stops. At this torque, a software angle limit alone is not enough.
+## Current sensing: why I'm using the INA260
+The earlier plan used an INA219, but its standard 0.1 Ω shunt saturates at around 3.2 A. That's not enough for a servo that can draw over 8 A at stall. The shunt would also dissipate a lot of heat at that current.
+
+The current BOM uses an INA260 instead. It has a built-in 2 mΩ shunt and is rated for 15 A continuous current. At 8.3 A, the shunt's estimated dissipation is around 0.14 W.
+
+The firmware still uses the INA219 library, so it needs to be ported to the INA260 library. The sensor will sit in the positive servo supply line, with its bus-voltage measurement connected on the servo side.
+## XIAO ESP32-S3 pin plan
+This is the pin plan from the research so far. I'll verify it against the Seeed pinout before wiring anything.
+| Function | Planned pin |
+|---|---|
+| EMG inputs | A0, A1, A3, A8 |
+| INA260 SDA | D4 |
+| INA260 SCL | D5 |
+| Servo PWM | D9 |
+| E-stop input | D10 |
+
+The current firmware uses pin 2 for the e-stop, but that needs to change for the XIAO because D2 is a strapping pin. D6 and D7 are also best avoided for these functions because they're used by UART0.
+
+For the servo output, the ESP32 port will need to use ESP32Servo or LEDC, with a 50 Hz period and the required 500–2500 µs pulse range.
+
+If the DS51150 doesn't reliably recognise the XIAO's 3.3 V signal, I'll add a suitable 5 V buffer.
+## Tests before wearing the mechanism
+Before this goes anywhere near a person, I want to check:
 1. Stall current and torque at 10, 12 and 12.6 V, with the horn clamped.
-2. 3.3 V signal reliability across the full range at 12.6 V.
-3. Peak bus voltage while back-driving the elbow by hand.
-4. The low-voltage cutoff trips at the set voltage and does not trip on servo start, and the fuse blows on a (fused) short.
-5. Relay drops out reliably when the pack is low; contacts after stall breaks.
-6. Servo case temperature while holding (no duty-cycle rating is published).
-7. Pack weight and where it is worn.
+2. Whether the servo reliably accepts a 3.3 V control signal across its range at 12.6 V.
+3. The peak supply voltage when the elbow is pushed backwards by hand.
+4. Whether the low-voltage cutoff works without tripping during normal servo startup.
+5. Whether the relay drops out reliably and whether its contacts show signs of welding after stall tests.
+6. The servo case temperature while holding a load. The duty-cycle rating isn't published.
+7. The actual battery weight and where it can be mounted.
+## Battery safety
+Formal battery-safety guidance has not yet been retrieved from the CPSC or the pack manufacturer, so it needs to be checked before the first wear test.
 
-## Battery-on-body safety
-- Formal guidance (CPSC or the pack seller's documentation) was not retrieved, so find it before first wear.
-- Minimum practice: rigid vented enclosure on the chest plate, not against the skin; fuse at the pack +; no charging while worn; charge on a non-flammable surface; never use dented or re-wrapped cells.
+At minimum, the battery needs a rigid, vented enclosure on the chest plate, away from direct skin contact. The fuse should be close to the battery positive terminal. The pack must not be charged while worn, and it should be charged on a non-flammable surface. A dented, swollen or re-wrapped pack should not be used.

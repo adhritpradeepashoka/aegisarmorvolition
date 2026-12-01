@@ -1,34 +1,36 @@
 # BOM notes
+This file contains the research behind bom.csv. The spreadsheet is the current parts list; these notes explain some of the choices, alternatives I looked at and things that still need checking.
+## A few things about the BOM
+The BOM is provisional. Fallen's required format had not been published when I put it together, so I used a format that was easy to maintain. I'll change it if the final submission requirements are different.
 
-`bom.csv` is **provisional**. Fallen's required BOM format was not published when this was written, so the columns are a guess (now compact: item, qty, inr_each, store, status); reshape it when the format is known.
+The project rules also matter when choosing parts. Brackets, mounts and frames should be designed and made as part of the project rather than bought as complete modules. I still need to confirm whether the Muscle BioAmp Candy boards are acceptable under the component rules.
 
-Rules to keep in mind (from the Fallen rules as understood): parts you should design yourself (brackets, mounts, frames) should be designed, not bought as modules/kits. Check with Hack Club whether the Muscle BioAmp Candy boards count as acceptable components for this project.
+Prices in the BOM are shown in both USD and INR. The conversion is approximately ₹95 to the dollar. The older notes below retain the INR prices I originally found, so they may not match the current spreadsheet.
 
-**Currency:** `bom.csv` and the README table show both US dollars (`usd_each`, about 95 INR per USD) and the original Indian rupee prices (`inr_each`). The notes in this file, including the old per-row notes below, keep the Indian rupee (INR) figures as originally seen.
+Prices marked est. are estimates. A few parts are already mine, so they have a cost of zero in the grant list. Prices and stock information are from the dates mentioned in the notes; they should be checked again before ordering.
+## Decisions reflected in the current BOM
+- No wrist servo: I dropped it because it adds weight without giving this version much benefit. The wrist parts in cad/ and the wrist module in the simulator are from an earlier version, not the current build.
+- Controller: I'm using the Seeed XIAO ESP32-S3 rather than the NPG Lite.
+- EMG boards: The plan uses four Muscle BioAmp Candy boards, all mounted on the chest plate.
+- Power: The power arrangement is still a proposal. See power.md.
+- Garment connections: The boards stay on the chest plate. Conductive thread runs through the garment, and the cables connect at studs on the chest so the garment can be washed after unplugging them. See garment.md.
+## Supplier checks — 16 November 2026
+The missing links were researched and suppliers added where they could be found. The e-stop, rash guard, arm sleeve and LiPo prices were read from product pages. Some of the other prices came from search listings, so they are not confirmed stock.
 
-Prices marked "est." in the status column are estimates, not looked up. Parts the builder already owns are 0. On 16 Nov the electronics were moved to Robu and Robocraze where they were in stock; the servo, Candy boards and steel thread stay with their special suppliers.
+A few decisions came out of that search:
+- Conductive shield fabric: I removed it from the BOM. I couldn't find a reasonably priced, reputable Indian supplier selling a small quantity. The import listing I found was around ₹3,500. For now, the design relies on short, closely routed leads instead.
+- M4 screws: I couldn't find a suitable online assortment, so I'll look for these locally.
+- Trace insulation: I couldn't find the fusible TPU film I was looking for. Fabric paint and iron-on interfacing from a tailoring shop are the current alternatives.
+- TVS diode: A fully charged 3S pack reaches 12.6 V, which is very close to the P6KE15A's 12.8 V standoff voltage. A P6KE18A gives more headroom, although its protection behaviour still needs checking against the actual circuit.
+- Fuse holder: The kit I found uses mini blade fuses, not the standard ATO type.
+- Battery: Different sellers showed different stock information. Robodo had the same pack listed for ₹1,632. The pack will need a rigid enclosure when mounted on the chest plate; a metal box from a hardware shop is one possibility.
+## Older component research
+The notes below are from earlier BOM research. They are useful for remembering what I compared, but they aren't a guarantee that the listings are still available or that the prices are current.
 
-Design decisions reflected in the BOM:
-- **No wrist servo.** It adds weight and little benefit, so it was dropped. The wrist parts (`04`, `09` to `13B`) in `cad/` and the wrist module in the simulator are left over from earlier versions and are not part of the current build.
-- **Controller:** XIAO ESP32-S3, not an NPG Lite.
-- **4 Muscle BioAmp Candy boards**, all on the chest plate.
-- Power parts are a proposal; see `power.md`. Prices were seen on 14 Nov 2026 and change; blank cells were not checked.
-- All 4 Candy boards sit on the chest plate with the rest of the electronics; the electrode threads run through the garment, and the cables clip onto studs at the chest so the garment can be washed. See `garment.md`.
 
-## Dealer research, 16 Nov 2026
+## Older per-row notes (moved out of bom.csv, 16 Nov 2026)
 
-Rows that had no link now name a dealer. The e-stop (Probots), rash guard and arm sleeve (Decathlon) and the Robocraze LiPo price were read from the product pages; the Robu, Amazon.in, Flipkart, element14 and fastdep prices come from search listings and may be out of date. Stock was not confirmed for them.
-
-- **Conductive shield fabric:** removed from the BOM (no link, no cost). No reputable small-cut Indian source was found (an import listing is about Rs 3,500), so the build skips it and relies on short twisted leads.
-- **M4 steel screws:** no online assortment found; buy loose socket screws locally.
-- **Trace insulation:** no fusible TPU film found; fabric paint plus iron-on interfacing from a tailoring shop is the substitute.
-- **TVS diode:** a full 3S pack at 12.6 V is only 0.2 V under the P6KE15A's 12.8 V standoff. A P6KE18A (15.3 V standoff) leaves more headroom.
-- **Fuse kit:** takes mini blade fuses, not standard ATO.
-- **LiPo:** listings disagree on stock; Robodo lists the same pack at Rs 1,632. The wearable pack is held in the charging bag; a metal box from a hardware shop works as the rigid case.
-
-## Per-row notes moved out of bom.csv (16 Nov 2026)
-
-Old per-row notes and sources, kept word for word. The current prices and stock are in `bom.csv`.
+The current prices and stock are in `bom.csv`.
 
 ## DS51150 servo (elbow), 12 V, 180 deg
 - Old source: Probots PRO3841 (in stock, GST incl, 1-3 day shipping); cheaper: eTechRobot 2799, RoboticsDNA 2839, Rees52 1899 (stock unclear), AliExpress/aifitlab import about USD 43 (backordered)
