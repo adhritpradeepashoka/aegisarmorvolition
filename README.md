@@ -1,32 +1,34 @@
 # Aegis Armor (Black Carapace + Aegis)
 
+### the short stuff ( read first, and if you like, please go to the below part )
 Hack Club Fallen submission by Adhrit Pradeep (Hack Club: adhrit2012).
 
 ## What is Aegis Armor?
 
-Aegis Armor is a project I've wanted to try for a long time: a wearable, EMG-controlled arm exoskeleton inspired by the Black Carapace from Warhammer 40K.
+Aegis Armor is a project I've wanted to try for a long time. It's a wearable, EMG-controlled arm exoskeleton inspired by the Black Carapace from Warhammer 40K.
 
 It has two main parts:
 
 - Black Carapace: A close-fitting, full-sleeved shirt with conductive steel-thread electrodes to pick up muscle activity. The signals are read using Upside Down Labs Muscle BioAmp Candy boards.
 - Aegis: A servo-driven elbow mechanism that is intended to respond to those signals. The current design uses a DS51150 high-torque servo, with a chest support to help hold the mechanism in place.
-I've been interested in brain-computer and body-computer interfaces for a while, and the Black Carapace idea has been on my project list for ages. I kept putting it off; Fallen gave me a reason to finally start working on it.
+- 
+I've been interested in brain-computer and body-computer interfaces for a while, and the Black Carapace idea has been on my project list for ages n ages. I kept putting it off and Fallen gave me a reason to finally start working on it.
 
 The full system hasn't been built yet. Most of the work so far has gone into the CAD, electronics, wiring, firmware and a simulator for the elbow mechanism.
 
 ## Current status
 
-This is still at the design stage. The only physical demonstration so far is a small desk model: a scaled-down printed elbow moved by an SG90 servo. It lets me check the basic mechanism, but it isn't a working version of the full exoskeleton.
+This is still at the design stage. The only physical demonstration so far is a small desk model, which is a scaled-down printed elbow moved by an SG90 servo(given below somewhere). It lets me check the basic mechanism, but it isn't a working version of the full exoskeleton.
 
 I already have some of the parts and materials. The rest are in the BOM, along with the suppliers and prices I've found so far.
 
-The firmware is also unfinished. The first draft was written for a generic board with an INA219 sensor; the planned hardware is a Seeed XIAO ESP32-S3 and an INA260, so the code still needs to be ported.
+The firmware is also unfinished. The first draft was written for a generic board with an INA219 sensor but my planned hardware is a Seeeed XIAO ESP32-S3 and an INA260, so the code still needs to be ported.
 
 ## Bill of materials
 
 The full parts list is in [bom.csv](bom.csv). I put it together with prices in both USD and INR, using roughly ₹95 to the dollar. I checked the prices on 16 November 2026, so treat them as a snapshot rather than guaranteed current prices. Stock can change, and I've marked estimates where I couldn't find a dependable listing.
 
-I tried to find parts from Indian suppliers where possible and keep the cost reasonable. Sourcing the high-torque servo was one of the harder parts; some of the cheaper options I found were already out of stock.
+I tried to find parts from Indian suppliers where possible and keep the cost reasonable. Sourcing the high-torque servo is gonna be one of the harder parts; some of the cheaper options I found were already out of stock. A lot of the amazon stuff is also the only way I can get some materials.
 
 I've kept the extra sourcing notes and older links in [bom-notes.md](docs/bom-notes.md).
 <!-- BOM:START -->
@@ -69,49 +71,47 @@ I've kept the extra sourcing notes and older links in [bom-notes.md](docs/bom-no
 
 ### The mechanical design
 
-The current design is for the right arm, with a DS51150 servo at the elbow. I also modelled an optional wrist joint, but left it out of this version. It added weight without giving me enough extra movement to justify keeping it.
+The current design is for my right arm, with a DS51150 servo at the elbow. I also modelled an optional wrist joint, but left it out of this version. It added weight without giving me enough extra movement support to justify keeping it.
 
-Velcro straps hold the arm in place, and a chest support connects the mechanism to a chest plate.
+Velcro straps hold my arm in place against the exoskeleton, and a chest support connects the mechanism to a chest plate ( to take load off my shoulder )
 
 The CAD files are in cad/. You'll find the editable FreeCAD files, STL exports and some older STEP files there, along with assembly previews and body models to show how everything is meant to fit together.
 
 ### Electronics and wiring
 
-The plan is to use a Seeed XIAO ESP32-S3 as the controller, four Muscle BioAmp Candy boards for the EMG signals, and an INA260 to monitor current and voltage.
+My plan is to use a Seeed XIAO ESP32-S3 as the controller, four Muscle BioAmp Candy boards for the EMG signals, and an INA260 to monitor current and voltage.
 
-I drew the wiring diagram in CircuitBench, an app I'm making. The exact boards weren't all available in its component library, so a few parts in the diagram are generic stand-ins. I've listed what I substituted and why in [wiring.md](docs/wiring.md).
+I drew the wiring diagram in CircuitBench, an app I'm making. The exact boards weren't all available in its component library, so a few parts in the diagram are generic stand-ins. I've listed what I substituted and why in [wiring.md](docs/wiring.md). 
+## can i speak with one of y'all about Circuitbench? I need a initial userbase and hack club users are like the perfect userbase for this stuff
 
-There isn't a custom PCB in this version; the design uses the BioAmp boards and the XIAO as separate modules.
+There isn't a custom PCB in this version of my project, since its not applicable. The design uses the BioAmp boards and the XIAO as separate modules.
 
 ### Firmware
 
-The code in firmware/ is an early draft of the servo controller. It has a current limit and a kill-switch input, but it was written around a generic board and an INA219 sensor. It hasn't been compiled or tested on the planned XIAO ESP32-S3 and INA260 hardware, so it still needs a proper port.
+The code in firmware/ is an early draft of my servo controller code. It has a current limit and a kill-switch input, but it was written around a generic board and an INA219 sensor. It hasn't been compiled or tested on the planned XIAO ESP32-S3 and INA260 hardware, so it still needs a proper port to the actual hardware!
 
 ### Simulator
 
-Since the full mechanism hasn't been built, I wanted to give people a way to try out the elbow design anyway. I made a browser-based simulator for that. I used Claude to generate the simulator code because I don't yet have the experience to build that kind of simulation entirely on my own.
+Since the full mechanism hasn't been built, I wanted to give people a way to try out the elbow design anyway. I made a browser-based simulator for that. I used Claude to generate the simulator code because I don't yet have the experience to build that kind of advanced simulation entirely on my own.
+The simulator's  still a work in progress. The physics and motor behaviour are estimates, not results from testing the real mechanism, so my simulator shouldn't be taken as proof that the physical build will behave the same way.
 
-It's still a work in progress. The physics and motor behaviour are estimates, not results from testing the real mechanism, so the simulator shouldn't be taken as proof that the physical build will behave the same way.
+To try it, enable GitHub Pages for the repository and open /sim/. ( i think, idk how it works really )
 
-To try it, enable GitHub Pages for the repository and open /sim/.
+The controls let you change the target angle, apply a load, adjust the supply voltage and torque limit, and show or hide the optional wrist and chest support. The Kill (e-stop) control only disables the simulated motor. It is not a tested physical emergency stop that may work on the actual model.
 
-The controls let you change the target angle, apply a load, adjust the supply voltage and torque limit, and show or hide the optional wrist and chest support. The Kill (e-stop) control only disables the simulated motor; it is not a tested physical emergency stop.
-
+### long stuff ( boring, repeats what i already typed )
 ## Screenshots and models
 
 ### Full 3D assembly
 
-The assembly view includes the arm, chest support, an older wrist module and a simplified torso. I added the torso to make it easier to see where the chest plate and support would sit. It is just a positioning reference, not a part of the actual build.
+The assembly view includes the arm, chest support, an older wrist module and a simplified torso. I added the torso to make it easier to see where the chest plate and support would sit. It is just a positioning reference, not a part of the actual build, though it is how my build will look.
 
 ![Full 3D assembly in the simulator](docs/images/sim-full-assembly.png)
 
-### PCB
-
-There isn't a custom PCB to show for this version. The electronics use four Upside Down Labs Muscle BioAmp Candy boards and a Seeed XIAO ESP32-S3.
 
 ### Schematic / wiring diagram
 
-This is the wiring plan I drew in CircuitBench, not a tested wiring assembly. A few components are generic stand-ins because the exact parts weren't in the library; I've noted the differences in [wiring.md](docs/wiring.md).
+This is the wiring plan I drew in CircuitBench, and it is only a tested wiring assembly and schematic of how I aim to do it. A few components are generic stand-ins because the exact parts weren't in the library; I've noted the differences in [wiring.md](docs/wiring.md). i'm working on adding them, 
 
 ![Wiring diagram](docs/images/wiring-circuitbench.png)
 
@@ -146,11 +146,11 @@ Video: [sg90-desk-demo.mp4](docs/media/sg90-desk-demo.mp4)
 | `test-files/` | Older v12 STL files retained for CircuitBench testing. |
 | `bom.csv` | Bill of materials and sourcing information. |
 
-## Safety
+## Safety (serious!)
 
 This mechanism is meant to put servo torque on an arm, so there are a few things that need to be in place before I even consider a full-size test. The design needs a physical emergency-stop switch, mechanical end stops at every joint, and software torque and current limits. The emergency stop must cut motor power independently of the software.
 
-The full device has not been tested on anyone. It should not be worn or powered on a person in its current state.
+The full device has not been tested on anyone (yet, mueuuhehehe ). It should not be worn or powered on a person in its current state.
 
 I've written up the safety considerations in [safety.md](docs/safety.md).
 
